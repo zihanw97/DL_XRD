@@ -96,7 +96,8 @@ checks for pushes, pull requests, and manual dispatch. It installs Python 3.12
 and PyTorch 2.6.0, runs the same entry point, and checks that JSON, CSV, and JUnit
 XML reports were produced. To enable this bundled workflow in the containing
 repository, place it in the repository-root `.github/workflows/` directory and
-adjust its working directory and dependency paths to `sngp-verification/`.
+adjust its working directory and dependency paths to
+`supplementary/sngp-verification/`.
 The workflow has read-only repository permissions and does not commit or publish
 generated files.
 
