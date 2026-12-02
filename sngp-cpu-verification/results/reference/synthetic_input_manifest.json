@@ -1,0 +1,110 @@
+[
+  {
+    "sample_id": "train_source_0",
+    "role": "train_source",
+    "input": [
+      1.0,
+      0.0
+    ],
+    "label": 0
+  },
+  {
+    "sample_id": "train_source_1",
+    "role": "train_source",
+    "input": [
+      0.0,
+      1.0
+    ],
+    "label": 1
+  },
+  {
+    "sample_id": "train_source_2",
+    "role": "train_source",
+    "input": [
+      1.0,
+      2.0
+    ],
+    "label": 0
+  },
+  {
+    "sample_id": "train_source_3",
+    "role": "train_source",
+    "input": [
+      -1.0,
+      1.0
+    ],
+    "label": 1
+  },
+  {
+    "sample_id": "train_source_4",
+    "role": "train_source",
+    "input": [
+      2.0,
+      -1.0
+    ],
+    "label": 0
+  },
+  {
+    "sample_id": "train_target_0",
+    "role": "train_target",
+    "input": [
+      2.0,
+      2.0
+    ],
+    "label": 0
+  },
+  {
+    "sample_id": "train_target_1",
+    "role": "train_target",
+    "input": [
+      0.5,
+      -1.0
+    ],
+    "label": 1
+  },
+  {
+    "sample_id": "validation_0",
+    "role": "validation",
+    "input": [
+      20.0,
+      -30.0
+    ],
+    "label": 0
+  },
+  {
+    "sample_id": "validation_1",
+    "role": "validation",
+    "input": [
+      -30.0,
+      20.0
+    ],
+    "label": 1
+  },
+  {
+    "sample_id": "test_0",
+    "role": "test",
+    "input": [
+      100.0,
+      -80.0
+    ],
+    "label": 0
+  },
+  {
+    "sample_id": "test_1",
+    "role": "test",
+    "input": [
+      -70.0,
+      90.0
+    ],
+    "label": 1
+  },
+  {
+    "sample_id": "test_2",
+    "role": "test",
+    "input": [
+      40.0,
+      50.0
+    ],
+    "label": 0
+  }
+]

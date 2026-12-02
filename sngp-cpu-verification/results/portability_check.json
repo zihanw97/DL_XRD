@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-02T01:49:51.990755+00:00",
+  "method": "Extracted the ZIP into a fresh temporary directory and ran its entry point with an unrelated working directory and a separate output directory.",
+  "command": "python extracted/sngp-cpu-verification/run_checks.py --output generated-results",
+  "original_project_or_dataset_required": false,
+  "existing_unit_tests": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "measured_checks": 21,
+  "measured_checks_passed": 21,
+  "cpu_threads": 1,
+  "cuda_initialized": false,
+  "elapsed_seconds": 5.841084530577064,
+  "source_and_verification_code_hashes_match_reference": true,
+  "numerical_measurements_match_reference_byte_for_byte": true,
+  "scope": "Same host environment; independence from the original project paths is verified. Fresh dependency installation and GitHub-hosted CI are not claimed to have run locally."
+}

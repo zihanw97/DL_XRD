@@ -1,0 +1,22 @@
+check,observed,reference,absolute_error,absolute_tolerance,status
+Observed-direction variance,0.0909090909090909,0.09090909090909091,1.3877787807814457e-17,1e-12,PASS
+Unobserved-direction variance,0.9999999999999998,1.0,2.220446049250313e-16,1e-12,PASS
+Variance versus independent linear solve (max error),2.7755575615628914e-17,0.0,2.7755575615628914e-17,1e-12,PASS
+Squared predictive SD versus reference (max error),2.220446049250313e-16,0.0,2.220446049250313e-16,1e-12,PASS
+Restored selected embedding (max error),0.0,0.0,0.0,0,PASS
+Frozen-weight precision reconstruction (max error),8.881784197001252e-16,0.0,8.881784197001252e-16,1e-12,PASS
+Parameter change during precision reconstruction,0.0,0.0,0.0,0,PASS
+Training inputs included in reconstruction,7.0,7.0,0.0,0,PASS
+Training samples each visited exactly once,1.0,1.0,0.0,0,PASS
+Validation samples visited during reconstruction,0.0,0.0,0.0,0,PASS
+Test samples visited during reconstruction,0.0,0.0,0.0,0,PASS
+Training/held-out identifier overlap,0.0,0.0,0.0,0,PASS
+Precision change after actual validation API,0.0,0.0,0.0,0,PASS
+Test predictions returned,3.0,3.0,0.0,0,PASS
+Precision change after actual test API,0.0,0.0,0.0,0,PASS
+Parameter change after validation and test APIs,0.0,0.0,0.0,0,PASS
+Effective spectral norm after 20 one-step calls,1.0,1.0,0.0,1e-12,PASS
+Effective weight versus analytic SN reference (max error),0.0,0.0,0.0,1e-12,PASS
+Underlying weight change during SN,0.0,0.0,0.0,0,PASS
+SN power-vector change during evaluation,0.0,0.0,0.0,0,PASS
+Repeated SN evaluation output difference,0.0,0.0,0.0,0,PASS

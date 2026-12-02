@@ -1,0 +1,21 @@
+PASS: Observed-direction variance | observed=0.090909090909090898 | reference=0.090909090909090912 | abs_error=1.3877787807814457e-17 | atol=9.9999999999999998e-13
+PASS: Unobserved-direction variance | observed=0.99999999999999978 | reference=1 | abs_error=2.2204460492503131e-16 | atol=9.9999999999999998e-13
+PASS: Variance versus independent linear solve (max error) | observed=2.7755575615628914e-17 | reference=0 | abs_error=2.7755575615628914e-17 | atol=9.9999999999999998e-13
+PASS: Squared predictive SD versus reference (max error) | observed=2.2204460492503131e-16 | reference=0 | abs_error=2.2204460492503131e-16 | atol=9.9999999999999998e-13
+PASS: Restored selected embedding (max error) | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Frozen-weight precision reconstruction (max error) | observed=8.8817841970012523e-16 | reference=0 | abs_error=8.8817841970012523e-16 | atol=9.9999999999999998e-13
+PASS: Parameter change during precision reconstruction | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Training inputs included in reconstruction | observed=7 | reference=7 | abs_error=0 | atol=0
+PASS: Training samples each visited exactly once | observed=1 | reference=1 | abs_error=0 | atol=0
+PASS: Validation samples visited during reconstruction | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Test samples visited during reconstruction | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Training/held-out identifier overlap | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Precision change after actual validation API | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Test predictions returned | observed=3 | reference=3 | abs_error=0 | atol=0
+PASS: Precision change after actual test API | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Parameter change after validation and test APIs | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Effective spectral norm after 20 one-step calls | observed=1 | reference=1 | abs_error=0 | atol=9.9999999999999998e-13
+PASS: Effective weight versus analytic SN reference (max error) | observed=0 | reference=0 | abs_error=0 | atol=9.9999999999999998e-13
+PASS: Underlying weight change during SN | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: SN power-vector change during evaluation | observed=0 | reference=0 | abs_error=0 | atol=0
+PASS: Repeated SN evaluation output difference | observed=0 | reference=0 | abs_error=0 | atol=0

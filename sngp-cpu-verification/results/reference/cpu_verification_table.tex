@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\caption{CPU numerical checks on synthetic inputs using the included SNGP routines. These checks do not reproduce historical XRD results.}
+\label{tab:sngp_cpu_verification}
+\begin{tabular}{lrrrrl}
+\hline
+Check & Observed & Reference & Absolute error & Tolerance & Status \\
+\hline
+Observed-direction variance & $0.09090909$ & $0.09090909$ & $1.39\times10^{-17}$ & $1\times10^{-12}$ & PASS \\
+Unobserved-direction variance & $1$ & $1$ & $2.22\times10^{-16}$ & $1\times10^{-12}$ & PASS \\
+Variance versus independent linear solve (max. difference) & $2.78\times10^{-17}$ & $0$ & $2.78\times10^{-17}$ & $1\times10^{-12}$ & PASS \\
+Frozen-weight precision reconstruction (max. difference) & $8.88\times10^{-16}$ & $0$ & $8.88\times10^{-16}$ & $1\times10^{-12}$ & PASS \\
+Parameter change during precision reconstruction & $0$ & $0$ & $0$ & $0$ & PASS \\
+Precision change after actual validation API & $0$ & $0$ & $0$ & $0$ & PASS \\
+Precision change after actual test API & $0$ & $0$ & $0$ & $0$ & PASS \\
+Effective spectral norm after 20 one-step calls & $1$ & $1$ & $0$ & $1\times10^{-12}$ & PASS \\
+\hline
+\end{tabular}
+\end{table*}

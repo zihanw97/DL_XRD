@@ -1,0 +1,78 @@
+\subsection{CPU-based numerical verification of the SNGP implementation}
+\label{sec:sngp_cpu_verification}
+
+We evaluated the numerical behavior of the current implementation using
+small synthetic inputs and the production random Fourier feature (RFF),
+GP-head, precision-reconstruction, and evaluation routines. The checks
+used a single CPU thread, with double precision for the instrumented
+reference calculations. All 18 existing regression tests and 21 additional
+recorded checks passed. The environment and wall-clock duration are
+recorded with the results.
+The existing regression tests include optimization of tiny synthetic
+fixtures, but no XRD model was retrained. Representative measurements
+are summarized in Table~\ref{tab:sngp_cpu_verification}.
+
+For a fixed feature representation, the implemented precision and
+predictive variance are
+\begin{equation}
+P = \lambda I + \Phi_{\mathrm{train}}^{\mathsf T}
+                  \Phi_{\mathrm{train}},
+\qquad
+v(\phi) = \lambda\phi^{\mathsf T}P^{-1}\phi,
+\label{eq:cpu_precision_reference}
+\end{equation}
+where $\lambda$ is the ridge penalty and the rows of
+$\Phi_{\mathrm{train}}$ are the permitted training feature vectors.
+To verify input dependence analytically, we accumulated 20 copies of
+$(1,0)$ with $\lambda=2$, giving $P=\operatorname{diag}(22,2)$.
+The variances along $(1,0)$ and $(0,1)$ were respectively
+$0.0909090909090909$ and $0.9999999999999998$, agreeing with the
+reference values $2/22$ and $1$.
+A separate calculation with $\lambda=3$ compared the implemented
+variance against an independently constructed Gram matrix and a dense
+linear solve. The maximum absolute difference was
+$2.78\times10^{-17}$; the corresponding maximum difference for
+the squared predictive standard deviation was $2.22\times10^{-16}$.
+
+To check reconstruction with fixed weights, we saved a controlled
+synthetic checkpoint, perturbed its embedding, restored the saved
+state, and froze all model parameters. Precision was then rebuilt
+from five source and two target training inputs. All seven inputs
+were visited exactly once, including entries that would otherwise
+be omitted by the supplied loaders' final-batch settings.
+The rebuilt matrix differed from
+$2I+\Phi_{\mathrm{train}}^{\mathsf T}\Phi_{\mathrm{train}}$
+by at most $8.88\times10^{-16}$, and the maximum parameter change
+during reconstruction was zero.
+
+Validation and test exclusion were checked using two distinct
+validation inputs and three distinct test inputs, with identifiers
+disjoint from the training set. Neither held-out dataset was visited
+during reconstruction. Subsequent calls to the production validation
+and test-prediction routines each produced zero change in the precision
+matrix; model parameters also remained unchanged. Adding either
+held-out feature Gram matrix would change the reference precision,
+confirming that the reconstruction comparison could detect this
+contamination. These checks verify the controlled caller configuration
+and evaluation behavior: the reconstruction routine relies on the
+caller to supply the permitted training loaders.
+
+Spectral normalization was checked against a linear weight matrix
+$W=\operatorname{diag}(7,2,0.5)$ with known singular values.
+After 20 successive forward calls, using one power iteration per
+call, the effective matrix agreed with
+$\operatorname{diag}(1,2/7,0.5/7)$ within the $10^{-12}$ test
+tolerance, and its measured spectral norm was $1.000000$.
+The underlying learned weights were unchanged. Repeated evaluation
+also left the stored power vector unchanged and produced identical
+outputs. This verifies the tested layer's numerical behavior and
+convergence, rather than an exact norm bound after a single iteration
+or a Lipschitz bound for the complete encoder.
+
+The verification package contains executable checks, measured outputs,
+test logs, the synthetic checkpoint and input manifest, an archived
+source snapshot, environment information, and source-file SHA256 hashes.
+These results verify the examined routines on synthetic inputs; they
+do not constitute a retrospective reproduction of every historical XRD
+checkpoint or dataset partition, or establish calibrated probabilities
+on unseen materials.

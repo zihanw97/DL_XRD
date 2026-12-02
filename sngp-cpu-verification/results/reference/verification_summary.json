@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "package_version": "0.1.0",
+  "created_utc": "2026-12-02T01:48:47.426122+00:00",
+  "elapsed_seconds": 6.227726211771369,
+  "device": "cpu",
+  "cpu_threads": 1,
+  "cuda_initialized": false,
+  "python": "3.12.4",
+  "torch": "2.6.0+cu124",
+  "numpy": "1.26.4",
+  "dependency_versions": {
+    "torch": "2.6.0",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.1",
+    "matplotlib": "3.9.2",
+    "Pillow": "10.4.0",
+    "pytest": "7.4.4"
+  },
+  "torch_compiled_cuda_version": "12.4",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "seed": 17,
+  "existing_unit_tests": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unit_test_returncode": 0,
+  "measured_checks": 21,
+  "measured_checks_passed": 21,
+  "production_source_sha256": {
+    "source/models.py": "360c376db4179060bc5695bd79a6cf9bc1064bd739c88d3248d9b672f4b3c3f9",
+    "source/training.py": "639f66c2bc34001eb57602aa37de1c06fbe72c3add2148371f92af818e1e99a6",
+    "source/evaluation.py": "dbc50142f78ce57240762673dda650b52a0e38371326007a26ddcd0a85fda017",
+    "source/losses.py": "e70d2727e2a713975ade5e66e0652d70ff6b4afb9021e1bc51765b6ac2428026",
+    "source/model_continual_learning.py": "ee112354f3b7612ff4cec0b3cdc54f86a59bd56e13e87178cd5fae61f1b5c6a6",
+    "source/datasets.py": "cc8a16aed45c3adeaaed90559e3810d361389df2530913d9ce0ffb6d0aafd839",
+    "tests/test_sngp.py": "172eca67f84e96eaa29af2e967f2374e7c8d26aa0a2de8ea9bf23d0789b56c29",
+    "tests/test_spectral_norm.py": "2901ac266408436e365bd89e476ecf1195704ea830eea0998f29651a40df74c3",
+    "tests/test_continual_sngp.py": "5bb9772698f86997c899baf71899c261c122d49219142b036f08b598132d8cd7"
+  },
+  "verification_code_sha256": {
+    "pyproject.toml": "8701e9b2b98568287e40cdfb63a3800fa106e64f90724af182ed3c711248b343",
+    "run_checks.py": "c285d0a2eb50b68ebe08c1583f72f7c3c4d2795569eee11c8cde0ecfcf30c7dc",
+    "tests/conftest.py": "f3d26a463ca4b10ad351fe095ebd2a7a72f2e9472c787fdaed61cfe49f230edf",
+    "verification/__init__.py": "77ac5b1b4248be363eb55005cbdb4150cac10d439f331cb7b2f86e1c14db9ec4",
+    "verification/checks.py": "ff5121da64357f81c41a573bc6955abb8e6c13dff8a5e962deb7902f211bd129",
+    "verification/fixtures.py": "18810c6bdb2e946c002b5950ebc5b21612bbe96332cf15711cd18d7eee41e9e5",
+    "verification/reporting.py": "2759f6460abbc708e0a6e8e2db98b864492d1f9b23d9d76fea3a34e8a37e8a7f",
+    "verification/runner.py": "e2a50305528a777c06b7e730c5364a2e2e4eb346e8329e68bf4c0b9f718d2ca6"
+  },
+  "production_sources_unchanged": true,
+  "details": {
+    "analytic_variance": {
+      "ridge": 2,
+      "training_features": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "reference_precision": [
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "observed_variances": [
+        0.0909090909090909,
+        0.9999999999999998
+      ]
+    },
+    "linear_solve_reference": {
+      "ridge": 3,
+      "training_features": [
+        [
+          1.0,
+          0.2,
+          -0.5
+        ],
+        [
+          0.7,
+          2.0,
+          0.3
+        ]
+      ],
+      "queries": [
+        [
+          0.8,
+          -0.1,
+          1.1
+        ],
+        [
+          0.2,
+          0.3,
+          -0.4
+        ]
+      ],
+      "expected_variance": [
+        [
+          1.7922513498040533
+        ],
+        [
+          0.20424754156953667
+        ]
+      ],
+      "observed_variance": [
+        [
+          1.7922513498040533
+        ],
+        [
+          0.2042475415695367
+        ]
+      ]
+    },
+    "perturbed_embedding_max_change": 0.30000000000000004,
+    "frozen_reconstruction": {
+      "training_n": 7,
+      "original_source_sampler_draws": 8,
+      "reconstruction_source_visits": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reconstruction_target_visits": [
+        0,
+        1
+      ],
+      "all_parameters_frozen": true,
+      "val_contamination_detectable_max_change": 0.8691668496113159,
+      "test_contamination_detectable_max_change": 1.3225540429074183,
+      "validation_loss": 0.6630980372428894,
+      "checkpoint_sha256": "ff0dac8aaaa434e0a86beb1121504b31be272b4fca93f1c932d32770396701f4"
+    }
+  },
+  "limitations": [
+    "Synthetic CPU implementation checks; not verification of every historical XRD checkpoint or reported table.",
+    "Reconstruction trusts supplied loaders; real-run split provenance still needs input-membership records.",
+    "The saved checkpoint is a controlled synthetic state, not a validation-selected historical XRD model.",
+    "The SN reference tests 20 successive one-step calls, not an exact bound after one call or a full-encoder Lipschitz bound."
+  ],
+  "unit_test_command": "python -m pytest -q -p no:cacheprovider tests --junitxml={OUTPUT_DIR}/unit_test_results.xml",
+  "unit_test_hostname_removed_for_portability": true
+}

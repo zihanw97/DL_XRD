@@ -1,0 +1,4 @@
+# Numerical checks were verified with the versions below.
+# Select the CPU PyTorch wheel index when installing this file.
+torch==2.6.0
+-r requirements.txt

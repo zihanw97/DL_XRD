@@ -1,0 +1,19 @@
+{
+  "origin": "Source snapshot accompanying the synthetic CPU verification performed on 2026-12-01.",
+  "original_project": "XRD crystal-structure classification with domain adaptation and uncertainty",
+  "source_policy": "The six implementation modules and three original regression-test files are copied byte-for-byte from the verified source snapshot.",
+  "upstream_git_head_recorded_by_original_check": "e91c9086217e0851dea5663945d59546f25ea68f",
+  "files_sha256": {
+    "source/models.py": "360c376db4179060bc5695bd79a6cf9bc1064bd739c88d3248d9b672f4b3c3f9",
+    "source/training.py": "639f66c2bc34001eb57602aa37de1c06fbe72c3add2148371f92af818e1e99a6",
+    "source/evaluation.py": "dbc50142f78ce57240762673dda650b52a0e38371326007a26ddcd0a85fda017",
+    "source/losses.py": "e70d2727e2a713975ade5e66e0652d70ff6b4afb9021e1bc51765b6ac2428026",
+    "source/model_continual_learning.py": "ee112354f3b7612ff4cec0b3cdc54f86a59bd56e13e87178cd5fae61f1b5c6a6",
+    "source/datasets.py": "cc8a16aed45c3adeaaed90559e3810d361389df2530913d9ce0ffb6d0aafd839",
+    "tests/test_sngp.py": "172eca67f84e96eaa29af2e967f2374e7c8d26aa0a2de8ea9bf23d0789b56c29",
+    "tests/test_spectral_norm.py": "2901ac266408436e365bd89e476ecf1195704ea830eea0998f29651a40df74c3",
+    "tests/test_continual_sngp.py": "5bb9772698f86997c899baf71899c261c122d49219142b036f08b598132d8cd7"
+  },
+  "verification_wrapper": "New portable orchestration and fixtures; measured results are regenerated from the included implementation.",
+  "license": "No upstream license file was found; no new license is assigned by this package."
+}

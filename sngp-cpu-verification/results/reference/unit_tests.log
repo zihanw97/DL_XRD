@@ -1,0 +1,6 @@
+COMMAND: python -m pytest -q -p no:cacheprovider tests --junitxml={OUTPUT_DIR}/unit_test_results.xml
+CPU only; one thread; headless Matplotlib.
+
+..................                                                       [100%]
+- generated xml file: {PROJECT_ROOT}/results/reference/unit_test_results.xml -
+18 passed in 3.42s
