@@ -1,9 +1,9 @@
-# SNGP CPU verification
+# SNGP verification
 
-This self-contained package checks the numerical behavior of the copied SNGP
-implementation on small synthetic inputs. It runs on a CPU and requires no XRD
-images, trained XRD checkpoint, or GPU. The reference evidence contains 18
-regression tests and 21 additional numerical checks.
+This self-contained package verifies the numerical behavior of the SNGP
+implementation using small synthetic inputs, regression tests, and reference
+calculations. It requires no XRD images or trained XRD checkpoint. The reference
+evidence contains 18 regression tests and 21 additional numerical checks.
 
 The checks cover input-dependent predictive variance, agreement with explicit
 Gram-matrix and linear-solve reference calculations, precision reconstruction
@@ -25,13 +25,12 @@ python -m pip install -r requirements.txt
 python run_checks.py --output results/latest
 ```
 
-The PyTorch command uses the
-[official CPU wheel index](https://pytorch.org/get-started/previous-versions/#v260).
-PyTorch is installed separately from `requirements.txt` so that its CPU build is
-selected explicitly. `requirements-verified.txt` records the verified direct
-dependency versions. The reference host had PyTorch `2.6.0+cu124` installed;
-all checks ran on CPU with CUDA uninitialized. The setup above and CI use the
-CPU wheel of the same PyTorch release.
+The PyTorch command follows the
+[official installation instructions](https://pytorch.org/get-started/previous-versions/#v260).
+PyTorch is installed separately from `requirements.txt` to select the appropriate
+build explicitly. `requirements-verified.txt` records the verified direct
+dependency versions. The reference environment is recorded in
+[`results/reference/verification_summary.json`](results/reference/verification_summary.json).
 
 The runner exits with a nonzero status if a regression test or numerical check
 fails. It writes machine-readable results, test logs, reference measurements,
@@ -76,11 +75,11 @@ those claims.
 | `source/` | Six unchanged production Python modules used by the checks. |
 | `tests/` | Three copied regression-test modules. |
 | `verification/` | Small synthetic fixtures, reference calculations, and reporting code. |
-| `run_checks.py` | CPU verification entry point. |
+| `run_checks.py` | Verification entry point. |
 | `results/reference/` | Committed measured results, test logs, environment and source records, and synthetic checkpoint evidence. |
 | `results/portability_check.json` | Verification that an extracted archive runs independently of the original project. |
 | `docs/` | LaTeX verification section and numerical-results table. |
-| `requirements.txt` | Pinned verification dependencies; install CPU PyTorch separately as above. |
+| `requirements.txt` | Pinned verification dependencies; install PyTorch separately as above. |
 | `requirements-verified.txt` | Verified direct dependency versions. |
 | `UPSTREAM_SOURCE.json` | Original snapshot hashes and source provenance. |
 | `SHA256SUMS.txt` | Checksums of the files supplied in this package. |
@@ -92,9 +91,12 @@ own evidence to the selected output folder.
 
 ## Continuous integration
 
-The [CPU workflow](.github/workflows/cpu-checks.yml) runs on pushes, pull requests,
-and manual dispatch. It installs Python 3.12 and CPU PyTorch 2.6.0, runs the same
-entry point, and checks that JSON, CSV, and JUnit XML reports were produced.
+The [verification workflow](.github/workflows/verification-checks.yml) defines
+checks for pushes, pull requests, and manual dispatch. It installs Python 3.12
+and PyTorch 2.6.0, runs the same entry point, and checks that JSON, CSV, and JUnit
+XML reports were produced. To enable this bundled workflow in the containing
+repository, place it in the repository-root `.github/workflows/` directory and
+adjust its working directory and dependency paths to `sngp-verification/`.
 The workflow has read-only repository permissions and does not commit or publish
 generated files.
 
